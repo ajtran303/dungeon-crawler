@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://blp6v0h3vx5a6"]
+
+[ext_resource type="Script" uid="uid://dnibnup687fnt" path="res://Scenes/Player/player.gd" id="1_a3d8c"]
+[ext_resource type="Texture2D" uid="uid://dn6wcnlbpqjmr" path="res://Art/kenney_tiny-dungeon/Tiles/tile_0084.png" id="1_uvnfx"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wb2dy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_uvnfx")
+}],
+"loop": 1,
+"name": &"wizard-default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qskyy"]
+radius = 8.0
+height = 16.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1956582681]
+script = ExtResource("1_a3d8c")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=80777514]
+sprite_frames = SubResource("SpriteFrames_wb2dy")
+animation = &"wizard-default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1116548777]
+shape = SubResource("CapsuleShape2D_qskyy")

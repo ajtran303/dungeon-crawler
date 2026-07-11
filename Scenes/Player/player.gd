@@ -11,7 +11,8 @@ var attacker_position: Vector2
 
 func _physics_process(delta: float) -> void:
 	var direction:= Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	velocity = direction * speed
+	if current_state not in [State.HURT, State.ATTACK]:
+		velocity = direction * speed
 	if velocity.x != 0:
 		$AnimatedSprite2D.flip_h = velocity.x < 0
 	move_and_slide()
@@ -33,8 +34,8 @@ func _physics_process(delta: float) -> void:
 		change_state(State.ATTACK)
 
 
-func take_damage(amount: int, attacker_position: Vector2) -> void:
-	attacker_position = attacker_position
+func take_damage(amount: int, from_position: Vector2) -> void:
+	attacker_position = from_position
 	change_state(State.HURT)
 
 
@@ -48,12 +49,13 @@ func enter_state(state: State) -> void:
 	match state:
 		State.ATTACK:
 			$AnimatedSprite2D.play("attack")
-			$AnimatedSprite2D.modulate = Color.RED
+			$AnimatedSprite2D.modulate = Color.YELLOW
 			$Hurtbox/CollisionShape2D.disabled = true
 			$Hitbox/CollisionShape2D.disabled = false
+			velocity = Vector2.ZERO
 		State.HURT:
 			$AnimatedSprite2D.play("hurt")
-			$AnimatedSprite2D.modulate = Color.ORANGE
+			$AnimatedSprite2D.modulate = Color.RED
 			velocity = global_position.direction_to(attacker_position) * -400.0
 
 

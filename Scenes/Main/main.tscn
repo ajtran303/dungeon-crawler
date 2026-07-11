@@ -169,14 +169,18 @@ tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAAAAAEAAAABAAEAAAAAAAIAAAABAAE
 tile_set = SubResource("TileSet_wb2dy")
 
 [node name="Player" parent="." unique_id=1956582681 instance=ExtResource("2_lixft")]
-position = Vector2(77, 593)
+position = Vector2(77, 592)
 scale = Vector2(3, 3)
 speed = 900.0
 
 [node name="Ghost" parent="." unique_id=1649698531 instance=ExtResource("3_5yls4")]
 position = Vector2(405, 251)
 scale = Vector2(3, 3)
+chase_range = null
+stop_range = null
 
 [node name="Cyclops" parent="." unique_id=895282295 instance=ExtResource("4_p6jpk")]
 position = Vector2(102, 105)
 scale = Vector2(3, 3)
+chase_range = null
+stop_range = null

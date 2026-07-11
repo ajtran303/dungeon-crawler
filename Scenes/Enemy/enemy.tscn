@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://ognvrw5b83f0"]
+
+[ext_resource type="Texture2D" uid="uid://bqbpnlkdu536c" path="res://Art/kenney_tiny-dungeon/Tiles/tile_0061.png" id="1_mw074"]
+[ext_resource type="Script" uid="uid://dfmjl5apruplo" path="res://Scenes/Enemy/enemy.gd" id="1_nvvbs"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wb2dy"]
+radius = 6.6666665
+height = 13.333333
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qskyy"]
+radius = 6.6666665
+height = 13.333333
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wb2dy"]
+radius = 6.6666665
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1649698531]
+script = ExtResource("1_nvvbs")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=898058534]
+texture = ExtResource("1_mw074")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=183089309]
+shape = SubResource("CapsuleShape2D_wb2dy")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1743287636]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=544497676]
+shape = SubResource("CapsuleShape2D_qskyy")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=153006565]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1011978781]
+shape = SubResource("CircleShape2D_wb2dy")
+debug_color = Color(1, 0.57254905, 0, 0.41960785)
+
+[connection signal="area_entered" from="Hurtbox" to="." method="_on_hurtbox_area_entered"]

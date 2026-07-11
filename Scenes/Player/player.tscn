@@ -38,15 +38,14 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qskyy"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_a3d8c"]
 radius = 8.0
-height = 16.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wb2dy"]
-radius = 8.0
+radius = 12.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qskyy"]
-radius = 8.0
+radius = 10.049875
 
 [node name="Player" type="CharacterBody2D" unique_id=1956582681 groups=["player"]]
 script = ExtResource("1_a3d8c")
@@ -57,7 +56,7 @@ sprite_frames = SubResource("SpriteFrames_wb2dy")
 animation = &"attack"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1116548777]
-shape = SubResource("CapsuleShape2D_qskyy")
+shape = SubResource("CircleShape2D_a3d8c")
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=194222577 groups=["player_hitbox"]]
 

@@ -16,10 +16,10 @@ radius = 6.6666665
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1649698531]
 script = ExtResource("1_nvvbs")
+texture = ExtResource("1_mw074")
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=898058534]
-texture = ExtResource("1_mw074")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=183089309]
 shape = SubResource("CapsuleShape2D_wb2dy")

@@ -2,11 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://btfnocvf0blu1" path="res://Art/kenney_tiny-dungeon/Tilemap/tilemap.png" id="1_1r6ip"]
 [ext_resource type="PackedScene" uid="uid://blp6v0h3vx5a6" path="res://Scenes/Player/player.tscn" id="2_lixft"]
-[ext_resource type="PackedScene" uid="uid://ognvrw5b83f0" path="res://Scenes/Enemy/enemy.tscn" id="3_5yls4"]
-[ext_resource type="Resource" uid="uid://peu1wuddyxkv" path="res://Resources/cyclops_stats.tres" id="4_p6jpk"]
-[ext_resource type="Texture2D" uid="uid://fvlbxku63vhw" path="res://Art/kenney_tiny-dungeon/Tiles/tile_0109.png" id="5_p6jpk"]
-[ext_resource type="Resource" uid="uid://ldbgxgu2dw6o" path="res://Resources/ghost_stats.tres" id="6_xlvfx"]
-[ext_resource type="Texture2D" uid="uid://dv3lxl1omxy7m" path="res://Art/kenney_tiny-dungeon/Tiles/tile_0121.png" id="7_y3v7k"]
+[ext_resource type="PackedScene" uid="uid://bk5uxmveiqhua" path="res://Scenes/Enemy/ghost.tscn" id="3_5yls4"]
+[ext_resource type="PackedScene" uid="uid://7hatci3yg7k0" path="res://Scenes/Enemy/cyclops.tscn" id="4_p6jpk"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lixft"]
 resource_name = "tiny-dungeon"
@@ -176,38 +173,10 @@ position = Vector2(77, 593)
 scale = Vector2(3, 3)
 speed = 900.0
 
-[node name="Cyclops" parent="." unique_id=1649698531 instance=ExtResource("3_5yls4")]
-position = Vector2(88, 104)
+[node name="Ghost" parent="." unique_id=1649698531 instance=ExtResource("3_5yls4")]
+position = Vector2(405, 251)
 scale = Vector2(3, 3)
-stats = ExtResource("4_p6jpk")
-texture = ExtResource("5_p6jpk")
 
-[node name="Ghost" parent="." unique_id=814548900 instance=ExtResource("3_5yls4")]
-position = Vector2(400, 551)
+[node name="Cyclops" parent="." unique_id=895282295 instance=ExtResource("4_p6jpk")]
+position = Vector2(102, 105)
 scale = Vector2(3, 3)
-stats = ExtResource("6_xlvfx")
-texture = ExtResource("7_y3v7k")
-
-[node name="Ghost2" parent="." unique_id=1631123669 instance=ExtResource("3_5yls4")]
-position = Vector2(659, 258)
-scale = Vector2(3, 3)
-stats = ExtResource("6_xlvfx")
-texture = ExtResource("7_y3v7k")
-
-[node name="Ghost3" parent="." unique_id=2014223099 instance=ExtResource("3_5yls4")]
-position = Vector2(738, 149)
-scale = Vector2(3, 3)
-stats = ExtResource("6_xlvfx")
-texture = ExtResource("7_y3v7k")
-
-[node name="Ghost4" parent="." unique_id=636063055 instance=ExtResource("3_5yls4")]
-position = Vector2(869, 171)
-scale = Vector2(3, 3)
-stats = ExtResource("6_xlvfx")
-texture = ExtResource("7_y3v7k")
-
-[node name="Cyclops2" parent="." unique_id=599328956 instance=ExtResource("3_5yls4")]
-position = Vector2(889, 333)
-scale = Vector2(3, 3)
-stats = ExtResource("4_p6jpk")
-texture = ExtResource("5_p6jpk")

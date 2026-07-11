@@ -10,7 +10,6 @@ var player: Node2D
 func _ready() -> void:
 	current_hp = stats.max_hp
 	player = get_tree().get_first_node_in_group("player")
-	$Sprite2D.texture = texture
 
 func _physics_process(delta: float) -> void:
 	var distance := global_position.distance_to(player.global_position)

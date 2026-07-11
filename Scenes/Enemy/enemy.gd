@@ -28,3 +28,8 @@ func take_damage(amount: int) -> void:
 func _on_hurtbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("player_hitbox"):
 		take_damage(1)
+
+
+func _on_hitbox_area_entered(area: Area2D) -> void:
+	if area.is_in_group("player_hurtbox"):
+		player.take_damage(stats.damage, global_position)

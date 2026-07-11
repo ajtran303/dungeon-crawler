@@ -45,6 +45,9 @@ height = 16.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_wb2dy"]
 radius = 8.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_qskyy"]
+radius = 8.0
+
 [node name="Player" type="CharacterBody2D" unique_id=1956582681 groups=["player"]]
 script = ExtResource("1_a3d8c")
 metadata/_edit_group_ = true
@@ -60,6 +63,13 @@ shape = SubResource("CapsuleShape2D_qskyy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1720775795]
 shape = SubResource("CircleShape2D_wb2dy")
+disabled = true
 debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1910834815 groups=["player_hurtbox"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1867126316]
+shape = SubResource("CircleShape2D_qskyy")
+debug_color = Color(0.77419066, 0.441582, 0.04860577, 0.41960785)
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
